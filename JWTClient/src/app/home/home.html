@@ -1,1 +1,8 @@
 <h2 class="text-center">Home Page</h2>
+
+@if (authService.isAuthenticated()) {
+    <p class="text-center">You are logged in!</p>
+} @else {
+    <p class="text-center"><a routerLink="/login">Log in</a> to access our products</p>
+}
+

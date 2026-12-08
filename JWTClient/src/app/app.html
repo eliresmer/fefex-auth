@@ -15,6 +15,9 @@
 
       </li>
 
+      @if (isAuthenticated) {
+
+      
       <li class="nav-item dropdown">
         <a class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-toggle="dropdown"
           aria-haspopup="true" aria-expanded="false">
@@ -32,9 +35,11 @@
       </li>
       <!-- logged-in-menu-goes-here -->
       <li class="nav-item dropdown">
-        <a class="nav-link" routerLink=""><i class="fas fa-unlock"></i>
+        <a style="cursor: pointer" class="nav-link" (click)="authService.logout()"><i class="fas fa-unlock"></i>
           Log out</a>
       </li>
+    }
+    @else {
       <li class="nav-item dropdown">
         <a class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-toggle="dropdown"
           aria-haspopup="true" aria-expanded="false">
@@ -50,9 +55,12 @@
           <a class="nav-link" routerLink="/login"><i class="fas fa-lock"></i> Login</a>
         </div>
       </li>
+    }
+    @if (isAuthenticated) {
       <span class="navbar-text">
         <strong>Welcome {{username}}</strong>
       </span>
+    }
     </ul>
   </div>
 </nav>

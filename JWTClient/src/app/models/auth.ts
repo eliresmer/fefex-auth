@@ -3,3 +3,8 @@ export interface LoginResponse {
     expiresIn: number;
     username: string;
 }
+
+export interface AuthState {
+    isAuthenticated: boolean;
+    username: string;
+}

@@ -8,7 +8,8 @@ import { Home } from './home/home';
 import { ProductDetails } from './product-details/product-details';
 import { ProductTable } from './product-table/product-table';
 import { Products } from './products/products';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { authInterceptor } from './interceptors/auth-interceptor';
 import { Login } from './auth/login/login';
 import { Signup } from './auth/signup/signup';
 import { Errors } from './shared/errors/errors';
@@ -36,7 +37,7 @@ import { ErrorModal } from './shared/error-modal/error-modal';
   providers: [
     provideBrowserGlobalErrorListeners(),
     // interceptors-go-here
-    provideHttpClient()
+    provideHttpClient(withInterceptors([authInterceptor]))
   ],
   bootstrap: [App]
 })
