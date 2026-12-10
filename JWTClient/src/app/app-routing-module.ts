@@ -5,13 +5,14 @@ import { Products } from './products/products';
 import { ProductDetails } from './product-details/product-details';
 import { Signup } from './auth/signup/signup';
 import { Login } from './auth/login/login';
+import { authGuard } from './guards/auth-guard';
 
 // route-guards-go-here
 const routes: Routes = [
   { path: '', component: Home },
-  { path: 'products', component: Products },
-  { path: 'products/detail/:id', component: ProductDetails },
-  { path: 'products/create', component: ProductDetails },
+  { path: 'products', component: Products, canActivate: [authGuard] },
+  { path: 'products/detail/:id', component: ProductDetails, canActivate: [authGuard]  },
+  { path: 'products/create', component: ProductDetails,  canActivate: [authGuard]  },
   { path: 'signup', component: Signup },
   { path: 'login', component: Login }
 ];

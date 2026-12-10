@@ -37,8 +37,7 @@ export class Products implements OnInit, OnDestroy {
       next: products => {
         this.products = products;
       },
-      error: error => {
-        this.messages.push(error.message);
+      error: () => {
         this.loadingProducts = false;
       },
       complete: () => {

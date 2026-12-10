@@ -60,9 +60,8 @@ export class ProductDetails implements OnInit, OnDestroy {
               this.button = "Save Product";
             }
           },
-          error: error => {
+          error: () => {
             this.loadingProduct = false;//Hide loader          
-            this.messages.push(error);
           },
           complete: () => { }
         });
@@ -106,8 +105,7 @@ export class ProductDetails implements OnInit, OnDestroy {
           this.messages.push('An error occured creating the product via REST API');
         }
       },
-      error: errors => {
-        this.messages.push(...errors.error);
+      error: () => {
         this.productSaving = false;
       },
       complete: () => { this.productSaving = false; }
@@ -129,8 +127,7 @@ export class ProductDetails implements OnInit, OnDestroy {
           this.messages.push('An error occured creating the product via REST API');
         }
       },
-      error: errors => {
-        this.messages.push(...errors.error);
+      error: () => {
         this.productSaving = false;
       },
       complete: () => { this.productSaving = false; }
